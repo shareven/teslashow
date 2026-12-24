@@ -20,7 +20,9 @@ COPY . /teslashow/
 # 如果需要使用中国时区，可以改为：
 ENV TZ=Asia/Shanghai
 
-LABEL version="3.1"
+# 版本号唯一来源是 package.json 的 version，由 build.sh 通过 --build-arg 注入
+ARG VERSION=dev
+LABEL version="${VERSION}"
 LABEL description="TeslaShow"
 # 暴露端口
 EXPOSE 3000
