@@ -100,7 +100,18 @@ export interface Statistics {
   totalDrives: number;
   totalDuration: number;
   averageEfficiency: number;
-  totalChargeEnergy: number;
+}
+
+// 足迹轨迹：每个行程一条路径，点为 [lat, lng]
+export type FootprintPaths = number[][][];
+
+// 地图当前视野
+export interface MapViewport {
+  swLat: number;
+  swLng: number;
+  neLat: number;
+  neLng: number;
+  zoom: number;
 }
 
 // 时间过滤选项类型

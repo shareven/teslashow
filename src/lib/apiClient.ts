@@ -4,6 +4,7 @@ interface ApiClientOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
   headers?: Record<string, string>;
   body?: any;
+  signal?: AbortSignal;
 }
 
 class ApiClient {
@@ -28,7 +29,7 @@ class ApiClient {
   }
 
   async request(url: string, options: ApiClientOptions = {}): Promise<Response> {
-    const { method = 'GET', headers = {}, body } = options;
+    const { method = 'GET', headers = {}, body, signal } = options;
 
     const config: RequestInit = {
       method,
@@ -36,6 +37,7 @@ class ApiClient {
         ...this.getAuthHeaders(),
         ...headers,
       },
+      signal,
     };
 
     if (body && method !== 'GET') {
@@ -58,8 +60,8 @@ class ApiClient {
     return response;
   }
 
-  async get(url: string, headers?: Record<string, string>): Promise<Response> {
-    return this.request(url, { method: 'GET', headers });
+  async get(url: string, headers?: Record<string, string>, signal?: AbortSignal): Promise<Response> {
+    return this.request(url, { method: 'GET', headers, signal });
   }
 
   async post(url: string, body?: any, headers?: Record<string, string>): Promise<Response> {

@@ -155,6 +155,10 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
     <>
       <CssBaseline />
+      {/* 预连接天地图，加快足迹页地图脚本与瓦片加载 */}
+      <link rel="preconnect" href="https://api.tianditu.gov.cn" />
+      <link rel="preconnect" href="https://t0.tianditu.gov.cn" />
+      <link rel="preconnect" href="https://t1.tianditu.gov.cn" />
       {isLogin ? (
         // 登录页：不显示导航和守卫
         <>{children}</>
